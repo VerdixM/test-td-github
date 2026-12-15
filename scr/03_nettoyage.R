@@ -7,4 +7,17 @@ loto <- loto_raw |>
     )
   ) |>
   rename(id = annee_numero_de_tirage)
+
 loto$jour_de_tirage <- stringr::str_trim(loto$jour_de_tirage, "both")
+# loto <- loto %>%
+#   mutate(jour_de_tirage = str_trim(jour_de_tirage))
+
+loto <- loto |>
+  select(
+    -contains("second_tirage"),
+    -date_de_forclusion,
+    -numero_7,
+    -devise,
+    -...50,
+    -codes_gagnants
+  )
