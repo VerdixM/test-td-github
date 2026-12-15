@@ -11,7 +11,7 @@ Analyser les résultats du Loto pour tenter de découvrir les combinaisons gagna
 - **Nettoyer** : apurer et préparer les données
 - **Analyser** : produire des statistiques et visualisations
 
-## Utilisation
+## Utilisation 
 1. Cloner le dépôt Git.
 2. Ouvrir le projet dans RStudio.
 3. Exécuter `renv::restore()` pour installer les dépendances.
