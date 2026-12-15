@@ -7,3 +7,4 @@ loto <- loto_raw |>
     )
   ) |>
   rename(id = annee_numero_de_tirage)
+loto$jour_de_tirage <- stringr::str_trim(loto$jour_de_tirage, "both")
