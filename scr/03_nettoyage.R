@@ -21,3 +21,11 @@ loto <- loto |>
     -...50,
     -contains("codes_gagnants")
   )
+
+aws.s3::s3write_using(
+  loyo,
+  FUN = readr::write_csv,
+  object = "Diffusion/projet/input/loto.csv",
+  bucket = "maximeverdier",
+  opts = list("region" = "")
+)
