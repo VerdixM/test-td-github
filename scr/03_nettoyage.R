@@ -23,9 +23,23 @@ loto <- loto |>
   )
 
 aws.s3::s3write_using(
-  loyo,
+  loto,
   FUN = readr::write_csv,
   object = "Diffusion/projet/input/loto.csv",
   bucket = "maximeverdier",
   opts = list("region" = "")
 )
+
+numeros <- loto |>
+  tidyr::pivot_longer(
+    cols = starts_with("boule_"),
+    values_to = "numero"
+  ) |>
+  group_by(numero) |>
+  summarise(
+    nombre_sorties = n(),
+    derniere_sortie = max(date_de_tirage)
+  )
+
+numeros |>
+  arrange(derniere_sortie)
